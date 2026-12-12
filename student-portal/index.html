@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arfa Karim Student Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="logo">SP</div>
+      <h1>Arfa Karim Student Portal</h1>
+      <p class="sub">Sign in with your student ID and password</p>
+      <p class="tribute">In memory of Arfa Karim, Pakistan's youngest Microsoft Certified Professional</p>
+
+      <label for="userId">Student ID</label>
+      <input type="text" id="userId" placeholder="Enter your student ID" autocomplete="off">
+
+      <label for="userPass">Password</label>
+      <div class="pass-row">
+        <input type="password" id="userPass" placeholder="Enter your password">
+        <button type="button" id="togglePass" class="ghost">Show</button>
+      </div>
+
+      <button id="loginBtn" class="primary full">Sign in</button>
+      <p id="loginError" class="error"></p>
+    </div>
+
+    <aside class="demo-box">
+      <div class="demo-title">Demo Login</div>
+      <div class="demo-row"><span>ID</span><b>st1</b></div>
+      <div class="demo-row"><span>Password</span><b>pass1</b></div>
+      <p class="demo-note">Accounts st1 to st10 are available.</p>
+    </aside>
+  </div>
+
+  <!-- ================= PORTAL ================= -->
+  <div id="app" class="app hidden">
+
+    <aside class="sidebar">
+      <div class="brand">Arfa Karim Portal</div>
+
+      <div class="mini-profile">
+        <div class="avatar" id="avatar">S</div>
+        <div>
+          <div id="sideName" class="side-name"></div>
+          <div id="sideId" class="side-id"></div>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="courses">Enrolled Subjects</button>
+        <button class="nav-btn" data-page="fees">Fees &amp; Fine</button>
+        <button class="nav-btn" data-page="attendance">Attendance</button>
+        <button class="nav-btn" data-page="results">Results</button>
+      </nav>
+
+      <button id="logoutBtn" class="logout">Log out</button>
+    </aside>
+
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page active">
+        <h2 id="welcomeTitle"></h2>
+        <p id="clock" class="muted"></p>
+
+        <div class="stats" id="dashStats"></div>
+
+        <h3>Student profile</h3>
+        <table class="profile" id="profileTable"></table>
+      </section>
+
+      <!-- COURSES -->
+      <section id="courses" class="page">
+        <h2>Enrolled Subjects</h2>
+        <p class="muted" id="courseSummary"></p>
+        <div class="course-grid" id="courseGrid"></div>
+      </section>
+
+      <!-- FEES -->
+      <section id="fees" class="page">
+        <h2>Fees &amp; Fine</h2>
+        <div class="stats" id="feeStats"></div>
+
+        <div class="progress-wrap">
+          <div class="progress-label" id="feeLabel"></div>
+          <div class="progress"><div id="feeBar" class="bar"></div></div>
+        </div>
+
+        <h3>Fine details</h3>
+        <table>
+          <thead>
+            <tr><th>Reason</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+          </thead>
+          <tbody id="fineBody"></tbody>
+        </table>
+        <p id="fineMsg" class="msg"></p>
+      </section>
+
+      <!-- ATTENDANCE -->
+      <section id="attendance" class="page">
+        <h2>Attendance Record</h2>
+        <table>
+          <thead>
+            <tr><th>Subject</th><th>Held</th><th>Attended</th><th>Percentage</th></tr>
+          </thead>
+          <tbody id="attBody"></tbody>
+        </table>
+        <p id="attSummary" class="msg"></p>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="results" class="page">
+        <h2>Results</h2>
+        <table>
+          <thead>
+            <tr><th>Subject</th><th>Marks</th><th>Grade</th><th>Points</th><th>Remarks</th></tr>
+          </thead>
+          <tbody id="resBody"></tbody>
+        </table>
+        <p id="gpa" class="msg"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
